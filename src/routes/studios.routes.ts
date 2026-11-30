@@ -40,7 +40,7 @@ router.get("/", async (req: Request, res: Response) => {
 // GET /api/studios/:id
 router.get("/:id", async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = String(req.params.id);
     if (!ObjectId.isValid(id)) {
       res.status(400).json({ success: false, message: "Invalid studio ID" });
       return;

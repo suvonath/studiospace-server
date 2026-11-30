@@ -1,3 +1,0 @@
-import studiosRouter from "./routes/studios.routes.js";
-// ...
-app.use("/api/studios", studiosRouter);
