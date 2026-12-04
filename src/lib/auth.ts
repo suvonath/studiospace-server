@@ -8,14 +8,12 @@ const trustedOrigins = [
   "http://127.0.0.1:3000",
   process.env.CLIENT_URL || "",
   process.env.BETTER_AUTH_URL || "",
+  process.env.MONGODB_URI || "",
 ].filter(Boolean);
 
 export const auth = betterAuth({
   database: mongodbAdapter(getDbSync()),
   secret: process.env.BETTER_AUTH_SECRET || "studiospace-dev-secret-change-me",
-  // The auth server is reached through the Next.js rewrite proxy, so its
-  // public base URL is the CLIENT origin. This makes Google's redirect_uri
-  // and the session cookie land on the client origin (same-origin).
   baseURL: process.env.BETTER_AUTH_URL || "http://localhost:3000",
   trustedOrigins,
   emailAndPassword: {
