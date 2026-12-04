@@ -1,42 +1,32 @@
 {
   "name": "studiospace-server",
   "version": "1.0.0",
-  "description": "REST API for StudioSpace — a peer-to-peer creative workspace booking platform",
-  "main": "dist/server.js",
+  "description": "",
+  "main": "index.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "typecheck": "tsc --noEmit",
-    "seed": "tsx src/seed.ts",
-    "start": "node dist/server.js"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
-  "keywords": [
-    "studiospace",
-    "booking",
-    "express",
-    "mongodb",
-    "better-auth"
-  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/suvonath/studiospace-server.git"
+  },
+  "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
+  "bugs": {
+    "url": "https://github.com/suvonath/studiospace-server/issues"
+  },
+  "homepage": "https://github.com/suvonath/studiospace-server#readme",
   "dependencies": {
-    "@better-auth/mongo-adapter": "^1.7.29",
-    "better-auth": "^1.7.29",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "express-rate-limit": "^8.7.5",
-    "helmet": "^8.3.0",
-    "jose": "^6.2.18",
-    "mongodb": "^7.9.1",
-    "zod": "^4.6.7"
+    "mongodb": "^7.10.0"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.11",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "nodemon": "^3.1.14"
   }
 }
