@@ -1,18 +1,25 @@
 {
   "name": "studiospace-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "REST API for StudioSpace — a peer-to-peer creative workspace booking platform",
+  "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch src/server.ts",
-    " build": "tsc",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx src/seed.ts",
     "start": "node dist/server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "studiospace",
+    "booking",
+    "express",
+    "mongodb",
+    "better-auth"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.29",
     "better-auth": "^1.7.29",
