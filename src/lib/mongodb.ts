@@ -1,36 +1,40 @@
-
 import { MongoClient, Db } from "mongodb";
 
-const uri = process.env.MONGODB_URI;
-
-if (!uri) {
-  throw new Error("MONGODB_URI is not configured");
-}
-
-const options = {};
+const options = {
+  maxPoolSize: 10,
+};
 
 declare global {
-  var mongoClientPromise: Promise<MongoClient> | undefined;
+  var __studiospaceMongoClient: MongoClient | undefined;
 }
 
-let clientPromise: Promise<MongoClient>;
-
-if (process.env.NODE_ENV === "development") {
-  if (!global.mongoClientPromise) {
-    const client = new MongoClient(uri, options);
-    global.mongoClientPromise = client.connect();
+/**
+ * The Mongo driver connects lazily on the first operation, so this is safe to
+ * call during module evaluation (BetterAuth's adapter needs a sync handle).
+ * The URI is read lazily so `dotenv` can run first.
+ */
+function getClient(): MongoClient {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error("MONGODB_URI is not configured");
   }
 
-  clientPromise = global.mongoClientPromise;
-} else {
-  const client = new MongoClient(uri, options);
-  clientPromise = client.connect();
+  // Cache the client on globalThis so warm serverless invocations (Vercel)
+  // reuse a single connection pool instead of opening one per cold start.
+  if (!global.__studiospaceMongoClient) {
+    global.__studiospaceMongoClient = new MongoClient(uri, options);
+  }
+  return global.__studiospaceMongoClient;
 }
 
-export async function getDb(): Promise<Db> {
-  const client = await clientPromise;
+/** Synchronous DB handle — no connection is opened yet. */
+export function getDbSync(): Db {
+  return getClient().db(process.env.DATABASE_NAME || "studiospace");
+}
 
-  return client.db(
-    process.env.DATABASE_NAME || "studiospace"
-  );
+/** Async DB handle that eagerly establishes the connection. */
+export async function getDb(): Promise<Db> {
+  const client = getClient();
+  await client.connect();
+  return client.db(process.env.DATABASE_NAME || "studiospace");
 }
